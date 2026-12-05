@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Northstar Advisory Group — Small Business Strategy &amp; Operations Consulting</title>
+  <meta name="description" content="Practical strategy, operations, and growth consulting for ambitious small businesses." />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-dark: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --gold: #b45309;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --max: 1140px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .skip-link {
+      position: absolute; left: -9999px; top: 8px; z-index: 100;
+      background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 8px;
+      font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { left: 12px; }
+
+    /* Header / Nav */
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: var(--max); margin: 0 auto; padding: 14px 20px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none; color: var(--ink); font-weight: 800; font-size: 18px;
+    }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 16px;
+    }
+    nav ul { list-style: none; display: flex; align-items: center; gap: 24px; }
+    nav a {
+      text-decoration: none; color: var(--muted); font-weight: 600; font-size: 14.5px;
+      transition: color 0.15s ease;
+    }
+    nav a:hover { color: var(--accent); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14.5px;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-dark); }
+    .btn-outline { background: #fff; color: var(--ink); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .menu-btn {
+      display: none; background: #fff; border: 1px solid var(--border);
+      border-radius: 8px; padding: 8px 12px; font-weight: 600; cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .menu-btn { display: inline-flex; }
+      nav { display: none; position: absolute; left: 0; right: 0; top: 63px; background: #fff; border-bottom: 1px solid var(--border); padding: 16px 20px; }
+      nav.open { display: block; }
+      nav ul { flex-direction: column; align-items: flex-start; gap: 14px; }
+      .nav-cta { display: none; }
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(180deg, #eff6ff 0%, #f8fafc 100%);
+      padding: 64px 20px 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      max-width: var(--max); margin: 0 auto;
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+    }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .eyebrow {
+      display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--accent); background: #dbeafe;
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(30px, 4.2vw, 46px); line-height: 1.15;
+      font-weight: 800; color: var(--ink); margin-bottom: 16px;
+    }
+    .hero p { font-size: 17px; color: var(--muted); max-width: 560px; margin-bottom: 24px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .stat-num { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .stat-lbl { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* Shared Sections */
+    section.block { max-width: var(--max); margin: 0 auto; padding: 64px 20px; }
+    .sec-head { max-width: 640px; margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 800; margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center; }
+    @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+    .about-list { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
+    .about-list li {
+      padding: 12px 14px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; font-weight: 600; font-size: 14.5px;
+    }
+
+    /* Services Grid */
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .services-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .service-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft);
+      color: var(--accent); display: grid; place-items: center; font-weight: 800; margin-bottom: 14px;
+    }
+    .service-card h3 { font-size: 18px; margin-bottom: 8px; }
+    .service-card p { font-size: 14.5px; color: var(--muted); }
+
+    /* Testimonials */
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .test-grid { grid-template-columns: 1fr; } }
+    .quote-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+    }
+    .quote-text { font-size: 15px; color: var(--ink); }
+    .quote-author { font-size: 13.5px; font-weight: 700; color: var(--ink); }
+    .quote-role { font-size: 12.5px; color: var(--muted); }
+
+    /* Contact Form */
+    .contact-wrap {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 32px; display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 32px;
+    }
+    @media (max-width: 820px) { .contact-wrap { grid-template-columns: 1fr; padding: 22px; } }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+    .field input, .field select, .field textarea {
+      padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 9px;
+      font-size: 14.5px; font-family: inherit; background: #fff; color: var(--ink);
+    }
+    .form-status {
+      margin-top: 12px; padding: 12px 14px; border-radius: 9px; font-size: 14px; font-weight: 600;
+      display: none;
+    }
+    .form-status.ok { display: block; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .form-status.err { display: block; background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+    footer {
+      background: var(--ink); color: #cbd5e1; padding: 32px 20px; text-align: center; font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="logo" href="#top" aria-label="Northstar Advisory Group Home">
+        <span class="logo-mark" aria-hidden="true">N</span>
+        <span>Northstar Advisory</span>
+      </a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="primary-nav" onclick="toggleNav(this)">Menu</button>
+      <nav id="primary-nav" aria-label="Primary Navigation">
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary nav-cta" href="#contact">Book Consultation</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">Small Business Consulting · Strategy &amp; Operations</span>
+          <h1 id="hero-heading">Clearer Operations. Stronger Margins. Predictable Growth.</h1>
+          <p>We partner with small and mid-sized business owners to streamline workflows, sharpen financial visibility, and build repeatable systems that scale without chaos.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Book a Free Discovery Call</a>
+            <a class="btn btn-outline" href="#services">Explore Services</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="Firm Impact Highlights">
+          <h2 style="font-size:18px;margin-bottom:4px;">Measurable Business Outcomes</h2>
+          <p style="font-size:13.5px;color:var(--muted);">Focused 90-day engagements built for owner-operated teams.</p>
+          <div class="stat-grid">
+            <div class="stat-box">
+              <div class="stat-num">90 Days</div>
+              <div class="stat-lbl">Core Ops Turnaround</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">140+</div>
+              <div class="stat-lbl">SMBs Advised</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">22%</div>
+              <div class="stat-lbl">Avg. Cost Reduction</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">4.9 / 5</div>
+              <div class="stat-lbl">Client Satisfaction</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="block" aria-labelledby="about-heading">
+      <div class="about-grid">
+        <div>
+          <div class="sec-head" style="margin-bottom:14px;">
+            <span class="eyebrow">About Us</span>
+            <h2 id="about-heading">Practical Advisors, Not Slide-Deck Theorists</h2>
+          </div>
+          <p style="color:var(--muted);margin-bottom:14px;">
+            Northstar Advisory Group was founded to give growing businesses access to senior operational and financial expertise without enterprise overhead. We work shoulder-to-shoulder with your team from audit to implementation.
+          </p>
+          <p style="color:var(--muted);">
+            Every engagement starts with a diagnostic of your cash flow, bottlenecks, and customer journey—followed by a clear 12-week execution roadmap.
+          </p>
+        </div>
+        <ul class="about-list" aria-label="Our Approach">
+          <li>1. Two-Week Operational &amp; Margin Diagnostic</li>
+          <li>2. Custom SOPs, KPI Dashboards &amp; Team Accountability</li>
+          <li>3. Hands-On Implementation With Weekly Check-Ins</li>
+          <li>4. Full Team Training &amp; Handover Playbooks</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICES GRID -->
+    <section id="services" class="block" aria-labelledby="services-heading" style="padding-top:16px;">
+      <div class="sec-head">
+        <span class="eyebrow">Our Services</span>
+        <h2 id="services-heading">Consulting Built for Real-World Bottlenecks</h2>
+        <p>Modular advisory packages tailored to where your business is today.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">01</div>
+          <h3>Operations &amp; Workflow Design</h3>
+          <p>Eliminate manual handoffs, document repeatable SOPs, and align team capacity with customer demand.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">02</div>
+          <h3>Financial &amp; Margin Advisory</h3>
+          <p>Unit-economics modeling, pricing structure optimization, and 13-week cash flow forecasting.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">03</div>
+          <h3>Go-To-Market &amp; Sales Ops</h3>
+          <p>Clarify positioning, tighten CRM pipelines, and turn inbound inquiries into booked retainers.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">04</div>
+          <h3>Digital &amp; Tool Stack Audit</h3>
+          <p>Consolidate disconnected spreadsheets and SaaS tools into one reliable reporting workflow.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">05</div>
+          <h3>Executive KPI Dashboards</h3>
+          <p>Weekly scorecards tracking revenue, delivery margins, utilization, and client retention.</p>
+        </article>
+        <article class="service-card">
+          <div class="service-icon" aria-hidden="true">06</div>
+          <h3>Fractional COO Support</h3>
+          <p>Ongoing leadership cadence, quarterly planning, and hiring readiness as you scale.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="block" aria-labelledby="testimonials-heading" style="padding-top:16px;">
+      <div class="sec-head">
+        <span class="eyebrow">Client Testimonials</span>
+        <h2 id="testimonials-heading">Trusted by Founders &amp; Operators</h2>
+      </div>
+      <div class="test-grid">
+        <figure class="quote-card">
+          <blockquote class="quote-text">“Northstar rebuilt our quoting and scheduling workflow in six weeks. Our project margins jumped by 18% in the very next quarter.”</blockquote>
+          <figcaption>
+            <div class="quote-author">Rachel Monroe</div>
+            <div class="quote-role">Founder, Monroe Architectural Millwork</div>
+          </figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote class="quote-text">“For the first time, I have a weekly scorecard I actually trust. No fluff—just clear priorities my managers execute every Monday.”</blockquote>
+          <figcaption>
+            <div class="quote-author">David Chen</div>
+            <div class="quote-role">Managing Director, Harborline Logistics</div>
+          </figcaption>
+        </figure>
+        <figure class="quote-card">
+          <blockquote class="quote-text">“Their pricing and retention audit paid for the entire engagement within 45 days. Responsive, practical, and easy to work with.”</blockquote>
+          <figcaption>
+            <div class="quote-author">Elena Alvarez</div>
+            <div class="quote-role">Owner, Meridian Dental Partners</div>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="block" aria-labelledby="contact-heading" style="padding-top:16px;">
+      <div class="contact-wrap">
+        <div>
+          <span class="eyebrow">Get In Touch</span>
+          <h2 id="contact-heading" style="font-size:28px;margin-bottom:10px;">Request Your Free 30-Minute Consultation</h2>
+          <p style="color:var(--muted);margin-bottom:18px;">Tell us what bottleneck you want to solve first. We reply within one business day with a tailored agenda.</p>
+          <div style="font-size:14px;color:var(--muted);display:grid;gap:8px;">
+            <div><strong>Office Hours:</strong> Mon–Fri, 8:30 AM – 5:30 PM CST</div>
+            <div><strong>Location:</strong> Springfield, IL &amp; Remote Nationwide</div>
+          </div>
+        </div>
+        <form id="contactForm" novalidate onsubmit="submitContact(event)">
+          <div class="form-grid">
+            <div class="field">
+              <label for="cName">Full Name *</label>
+              <input id="cName" name="name" type="text" required autocomplete="name" placeholder="Jane Smith" />
+            </div>
+            <div class="field">
+              <label for="cEmail">Work Email *</label>
+              <input id="cEmail" name="email" type="email" required autocomplete="email" placeholder="jane@company.com" />
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="cCompany">Company Name</label>
+              <input id="cCompany" name="company" type="text" autocomplete="organization" placeholder="Acme Services LLC" />
+            </div>
+            <div class="field">
+              <label for="cService">Primary Focus</label>
+              <select id="cService" name="service">
+                <option>Operations &amp; Workflow Design</option>
+                <option>Financial &amp; Margin Advisory</option>
+                <option>Go-To-Market &amp; Sales Ops</option>
+                <option>Executive KPI Dashboards</option>
+                <option>Fractional COO Support</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="cMsg">How Can We Help? *</label>
+            <textarea id="cMsg" name="message" rows="4" required placeholder="Briefly share your goals or timeline..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Consultation Request</button>
+          <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Northstar Advisory Group. Semantic HTML5 · WCAG Accessible · Responsive Layout Demo.</p>
+  </footer>
+
+  <script>
+    function toggleNav(btn) {
+      const nav = document.getElementById("primary-nav");
+      const open = nav.classList.toggle("open");
+      btn.setAttribute("aria-expanded", String(open));
+    }
+
+    function submitContact(e) {
+      e.preventDefault();
+      const name = document.getElementById("cName").value.trim();
+      const email = document.getElementById("cEmail").value.trim();
+      const msg = document.getElementById("cMsg").value.trim();
+      const status = document.getElementById("formStatus");
+      if (!name || !email || !email.includes("@") || !msg) {
+        status.className = "form-status err";
+        status.textContent = "Please complete your name, a valid email address, and your message.";
+        return;
+      }
+      status.className = "form-status ok";
+      status.textContent = `Thank you, ${name}. Your consultation request has been received—we will reply within 1 business day.`;
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
