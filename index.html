@@ -112,7 +112,21 @@
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
     .hero-card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px;
+      border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+      display: grid; gap: 16px;
+    }
+    .hero-photo {
+      width: 100%; height: 240px; object-fit: cover; border-radius: 10px;
+      display: block; background: #dbeafe;
+    }
+    .about-photo {
+      width: 100%; height: 340px; object-fit: cover; border-radius: var(--radius);
+      box-shadow: var(--shadow); border: 1px solid var(--border); display: block;
+    }
+    .author-row { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 44px; height: 44px; border-radius: 999px; object-fit: cover;
+      border: 2px solid var(--border); flex-shrink: 0;
     }
     .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
     .stat-box { background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
@@ -222,9 +236,17 @@
           </div>
         </div>
         <aside class="hero-card" aria-label="Firm Impact Highlights">
-          <h2 style="font-size:18px;margin-bottom:4px;">Measurable Business Outcomes</h2>
-          <p style="font-size:13.5px;color:var(--muted);">Focused 90-day engagements built for owner-operated teams.</p>
-          <div class="stat-grid">
+          <img
+            class="hero-photo"
+            src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1000&q=80"
+            alt="Small business leadership team reviewing strategy roadmap with an advisor"
+            loading="eager"
+          />
+          <div>
+            <h2 style="font-size:18px;margin-bottom:4px;">Measurable Business Outcomes</h2>
+            <p style="font-size:13.5px;color:var(--muted);">Focused 90-day engagements built for owner-operated teams.</p>
+          </div>
+          <div class="stat-grid" style="margin-top:0;">
             <div class="stat-box">
               <div class="stat-num">90 Days</div>
               <div class="stat-lbl">Core Ops Turnaround</div>
@@ -250,6 +272,14 @@
     <section id="about" class="block" aria-labelledby="about-heading">
       <div class="about-grid">
         <div>
+          <img
+            class="about-photo"
+            src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1000&q=80"
+            alt="Consultants collaborating with small business executives over financial metrics"
+            loading="lazy"
+          />
+        </div>
+        <div>
           <div class="sec-head" style="margin-bottom:14px;">
             <span class="eyebrow">About Us</span>
             <h2 id="about-heading">Practical Advisors, Not Slide-Deck Theorists</h2>
@@ -260,13 +290,13 @@
           <p style="color:var(--muted);">
             Every engagement starts with a diagnostic of your cash flow, bottlenecks, and customer journey—followed by a clear 12-week execution roadmap.
           </p>
+          <ul class="about-list" aria-label="Our Approach">
+            <li>1. Two-Week Operational &amp; Margin Diagnostic</li>
+            <li>2. Custom SOPs, KPI Dashboards &amp; Team Accountability</li>
+            <li>3. Hands-On Implementation With Weekly Check-Ins</li>
+            <li>4. Full Team Training &amp; Handover Playbooks</li>
+          </ul>
         </div>
-        <ul class="about-list" aria-label="Our Approach">
-          <li>1. Two-Week Operational &amp; Margin Diagnostic</li>
-          <li>2. Custom SOPs, KPI Dashboards &amp; Team Accountability</li>
-          <li>3. Hands-On Implementation With Weekly Check-Ins</li>
-          <li>4. Full Team Training &amp; Handover Playbooks</li>
-        </ul>
       </div>
     </section>
 
@@ -320,23 +350,32 @@
       <div class="test-grid">
         <figure class="quote-card">
           <blockquote class="quote-text">“Northstar rebuilt our quoting and scheduling workflow in six weeks. Our project margins jumped by 18% in the very next quarter.”</blockquote>
-          <figcaption>
-            <div class="quote-author">Rachel Monroe</div>
-            <div class="quote-role">Founder, Monroe Architectural Millwork</div>
+          <figcaption class="author-row">
+            <img class="avatar" src="https://images.unsplash.com/photo-1573496359142-b8d87734a9a2?auto=format&fit=crop&w=200&q=80" alt="Portrait of Rachel Monroe" loading="lazy" />
+            <div>
+              <div class="quote-author">Rachel Monroe</div>
+              <div class="quote-role">Founder, Monroe Architectural Millwork</div>
+            </div>
           </figcaption>
         </figure>
         <figure class="quote-card">
           <blockquote class="quote-text">“For the first time, I have a weekly scorecard I actually trust. No fluff—just clear priorities my managers execute every Monday.”</blockquote>
-          <figcaption>
-            <div class="quote-author">David Chen</div>
-            <div class="quote-role">Managing Director, Harborline Logistics</div>
+          <figcaption class="author-row">
+            <img class="avatar" src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80" alt="Portrait of David Chen" loading="lazy" />
+            <div>
+              <div class="quote-author">David Chen</div>
+              <div class="quote-role">Managing Director, Harborline Logistics</div>
+            </div>
           </figcaption>
         </figure>
         <figure class="quote-card">
           <blockquote class="quote-text">“Their pricing and retention audit paid for the entire engagement within 45 days. Responsive, practical, and easy to work with.”</blockquote>
-          <figcaption>
-            <div class="quote-author">Elena Alvarez</div>
-            <div class="quote-role">Owner, Meridian Dental Partners</div>
+          <figcaption class="author-row">
+            <img class="avatar" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=200&q=80" alt="Portrait of Elena Alvarez" loading="lazy" />
+            <div>
+              <div class="quote-author">Elena Alvarez</div>
+              <div class="quote-role">Owner, Meridian Dental Partners</div>
+            </div>
           </figcaption>
         </figure>
       </div>
